@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Job Form</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:700px;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+        }
+
+        input,select,textarea{
+            width:100%;
+            padding:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create Job</h2>
+
+    <form th:action="@{/jobs/create}"
+          method="post"
+          th:object="${job}">
+
+        <div class="form-group">
+            <label>Title</label>
+            <input type="text"
+                   th:field="*{title}">
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text"
+                   th:field="*{location}">
+        </div>
+
+        <div class="form-group">
+            <label>Min Salary</label>
+            <input type="number"
+                   th:field="*{minSalary}">
+        </div>
+
+        <div class="form-group">
+            <label>Max Salary</label>
+            <input type="number"
+                   th:field="*{maxSalary}">
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+
+            <select th:field="*{status}">
+                <option value="DRAFT">Draft</option>
+                <option value="PUBLISHED">Published</option>
+                <option value="CLOSED">Closed</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Deadline</label>
+
+            <input type="datetime-local"
+                   th:field="*{deadline}">
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+
+            <textarea rows="5"
+                      th:field="*{description}">
+            </textarea>
+        </div>
+
+        <button type="submit">
+            Save Job
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

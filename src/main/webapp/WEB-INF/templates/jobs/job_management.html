@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+<head>
+    <title>Job Management</title>
+</head>
+
+<body>
+
+<div class="container-fluid mt-2 mx-3">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Link</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" sec:authentication="name">
+
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </nav>
+    <div class="row d-flex justify-content-center">
+        <div class="col-md-11">
+            <div class="d-flex justify-content-end mb-3 mt-2">
+                <!-- Nút mở modal Create, đặt cạnh search -->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createJobModal">Create</button>
+
+                <!-- Modal Create -->
+                <div class="modal fade" id="createJobModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <form th:action="@{/jobs/create}" method="post" class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Create job</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Title</label>
+                                    <input type="text" name="title" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea name="description" class="form-control" rows="3"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" name="location" class="form-control">
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col">
+                                        <label class="form-label">Min salary</label>
+                                        <input type="number" name="minSalary" class="form-control">
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Max salary</label>
+                                        <input type="number" name="maxSalary" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col">
+                                        <label class="form-label">Status</label>
+                                        <select name="status" class="form-select">
+                                            <option value="OPEN">OPEN</option>
+                                            <option value="CLOSED">CLOSED</option>
+                                        </select>
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Deadline</label>
+                                        <input type="datetime-local" name="deadline" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Department</label>
+                                    <select name="departmentId" class="form-select">
+                                        <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.departmentName}"></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Create</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="keyword">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+                <select class="form-select" aria-label="Default select example">
+                    <option selected>Open this select menu</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                </select>
+            </form>
+            <hr>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">id</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">location</th>
+                    <th scope="col">minSalary</th>
+                    <th scope="col">maxSalary</th>
+                    <th scope="col">status</th>
+                    <th scope="col">Deadline</th>
+                    <th scope="col" style="width: 15%;">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="job, status : ${jobs}">
+                    <th scope="col" th:text="${status.count}">id</th>
+                    <th scope="col" th:text="${job.title}">Title</th>
+                    <th scope="col" th:text="${job.description}">Description</th>
+                    <th scope="col" th:text="${job.location}">location</th>
+                    <th scope="col" th:text="${#numbers.formatDecimal(job.minSalary, 0, 'COMMA', 0, 'POINT')}">minSalary</th>
+                    <th scope="col" th:text="${#numbers.formatDecimal(job.maxSalary, 0, 'COMMA', 0, 'POINT')}">maxSalary</th>
+                    <th scope="col" th:text="${job.status}">status</th>
+                    <th scope="col" th:text="${#temporals.format(job.deadline, 'dd/MM/yyyy HH:mm')}">Deadline</th>
+                    <th scope="col" style="width: 15%;">
+                        <a href="#" class="btn btn-success btn-sm" data-bs-toggle="modal" th:data-bs-target="'#updateJobModal' + ${job.id}">Update</a>
+                        <a href="#" class="btn btn-danger btn-sm" data-bs-toggle="modal" th:data-bs-target="'#deleteJobModal' + ${job.id}">Delete</a>
+                    </th>
+                </tr>
+                </tbody>
+            </table>
+            <!-- Modal Update, đặt bên ngoài table, lặp theo từng job -->
+            <div th:each="job : ${jobs}">
+                <div class="modal fade" th:id="'updateJobModal' + ${job.id}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <form th:action="@{/jobs/update/{id}(id=${job.id})}" method="post" class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Update job</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Title</label>
+                                    <input type="text" name="title" class="form-control" th:value="${job.title}" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea name="description" class="form-control" rows="3" th:text="${job.description}"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" name="location" class="form-control" th:value="${job.location}">
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col">
+                                        <label class="form-label">Min salary</label>
+                                        <input type="number" name="minSalary" class="form-control" th:value="${job.minSalary}">
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Max salary</label>
+                                        <input type="number" name="maxSalary" class="form-control" th:value="${job.maxSalary}">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col">
+                                        <label class="form-label">Status</label>
+                                        <select name="status" class="form-select">
+                                            <option th:selected="${job.status == 'OPEN'}" value="OPEN">OPEN</option>
+                                            <option th:selected="${job.status == 'CLOSED'}" value="CLOSED">CLOSED</option>
+                                        </select>
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Deadline</label>
+                                        <input type="datetime-local" name="deadline" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Department</label>
+                                    <select name="departmentId" class="form-select">
+                                        <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.departmentName}"
+                                                th:selected="${d.id == job.department.id}"></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+</div>
+
+</body>
+</html>

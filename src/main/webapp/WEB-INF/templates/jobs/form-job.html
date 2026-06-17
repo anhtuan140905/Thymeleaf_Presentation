@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/header :: head(${mode == 'create' ? 'Create Job' : 'Update Job'})}"></head>
+<body>
+
+<div id="wrapper">
+    <!-- Sidebar Fragment -->
+    <div th:replace="~{layout/sidebar :: sidebar('jobs')}"></div>
+
+    <!-- Page Content Wrapper -->
+    <div id="page-content-wrapper">
+        <!-- Top Navbar Fragment -->
+        <nav th:replace="~{layout/header :: navbar}"></nav>
+
+        <!-- Main Content Area -->
+        <div class="container-fluid px-4 py-4">
+            
+            <!-- Back Arrow Navigation -->
+            <div class="mb-3">
+                <a th:href="@{/jobs/job_management}" class="text-decoration-none text-muted small d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-arrow-left"></i> Back to Job Management
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 col-xl-6 mx-auto">
+                    <!-- Form Card -->
+                    <div class="card-custom">
+                        <div class="d-flex align-items-center gap-2 mb-4 border-bottom pb-3">
+                            <i class="bi bi-file-earmark-plus-fill text-primary fs-3"></i>
+                            <div>
+                                <h3 class="m-0 font-weight-bold" style="color: #0f172a;" th:text="${mode == 'create' ? 'Create Job' : 'Update Job'}">Create/Update Job</h3>
+                                <p class="text-muted m-0 small" th:text="${mode == 'create' ? 'Enter details for the new job posting' : 'Modify the details of this job posting'}">Enter details for the job posting</p>
+                            </div>
+                        </div>
+
+                        <form th:action="${mode == 'create'} ? @{/jobs/create} : @{/jobs/update/{id}(id=${job.id})}" method="post" th:object="${job}">
+                            
+                            <div class="mb-3">
+                                <label class="form-label font-weight-bold small">Title</label>
+                                <input type="text" th:field="*{title}" class="form-control form-control-custom" placeholder="Enter job title" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label font-weight-bold small">Location</label>
+                                <input type="text" th:field="*{location}" class="form-control form-control-custom" placeholder="e.g., Ho Chi Minh City">
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label class="form-label font-weight-bold small">Min Salary</label>
+                                    <input type="number" th:field="*{minSalary}" class="form-control form-control-custom" placeholder="Min">
+                                </div>
+                                <div class="col">
+                                    <label class="form-label font-weight-bold small">Max Salary</label>
+                                    <input type="number" th:field="*{maxSalary}" class="form-control form-control-custom" placeholder="Max">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label class="form-label font-weight-bold small">Status</label>
+                                    <select th:field="*{status}" class="form-select form-control-custom">
+                                        <option value="DRAFT">Draft</option>
+                                        <option value="PUBLISHED">Published</option>
+                                        <option value="CLOSED">Closed</option>
+                                        <!-- Keep original upper-case mappings as well to be fully safe -->
+                                        <option value="OPEN">Open</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label class="form-label font-weight-bold small">Deadline</label>
+                                    <input type="datetime-local" th:field="*{deadline}" class="form-control form-control-custom">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label font-weight-bold small">Department</label>
+                                <select name="departmentId" class="form-select form-control-custom">
+                                    <option th:each="d : ${departments}" 
+                                            th:value="${d.id}" 
+                                            th:text="${d.departmentName}"
+                                            th:selected="${job.department != null && d.id == job.department.id}"></option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label font-weight-bold small">Description</label>
+                                <textarea rows="5" th:field="*{description}" class="form-control form-control-custom" placeholder="Enter job description"></textarea>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                                <a th:href="@{/jobs/job_management}" class="btn btn-light btn-custom px-4 py-2 border">Cancel</a>
+                                <button type="submit" class="btn btn-primary btn-custom px-4 py-2">Save Job</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Fragment -->
+        <footer th:replace="~{layout/footer :: footer}"></footer>
+    </div>
+</div>
+
+</body>
+</html>

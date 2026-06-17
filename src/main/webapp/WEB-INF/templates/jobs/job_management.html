@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/header :: head('Job Management')}"></head>
+<body>
+
+<div id="wrapper">
+    <!-- Sidebar Fragment -->
+    <div th:replace="~{layout/sidebar :: sidebar('jobs')}"></div>
+
+    <!-- Page Content Wrapper -->
+    <div id="page-content-wrapper">
+        <!-- Top Navbar Fragment -->
+        <nav th:replace="~{layout/header :: navbar}"></nav>
+
+        <!-- Main Content Area -->
+        <div class="container-fluid px-4 py-4">
+            
+            <!-- Page Header Card -->
+            <div class="card-custom d-flex flex-row justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="m-0 font-weight-bold" style="color: #0f172a;">Job Management</h2>
+                    <p class="text-muted m-0 small">Create, update, and manage job opportunities</p>
+                </div>
+                <div>
+                    <!-- Nút chuyển sang trang Create -->
+                    <a th:href="@{/jobs/create}" class="btn btn-primary btn-custom px-4 py-2">
+                        <i class="bi bi-plus-lg me-2"></i> Create Job
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search and Filter Form Card -->
+            <div class="card-custom mb-4">
+                <form class="row g-3 align-items-center" method="get">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-muted">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input class="form-control form-control-custom border-start-0 ps-0" type="search" placeholder="Search by title..." aria-label="Search" name="keyword" th:value="${keyword}">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select form-control-custom" aria-label="Default select example">
+                            <option selected>Open this select menu</option>
+                            <option value="1">One</option>
+                            <option value="2">Two</option>
+                            <option value="3">Three</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button class="btn btn-primary btn-custom py-2" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Table Card -->
+            <div class="card-custom">
+                <div class="table-responsive">
+                    <table class="table table-custom table-hover m-0">
+                        <thead>
+                        <tr>
+                            <th scope="col" style="width: 5%">#</th>
+                            <th scope="col" style="width: 15%">Title</th>
+                            <th scope="col" style="width: 25%">Description</th>
+                            <th scope="col" style="width: 10%">Location</th>
+                            <th scope="col" style="width: 10%">Min Salary</th>
+                            <th scope="col" style="width: 10%">Max Salary</th>
+                            <th scope="col" style="width: 10%">Status</th>
+                            <th scope="col" style="width: 10%">Deadline</th>
+                            <th scope="col" style="width: 10%" class="text-end">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="job, status : ${jobs}">
+                            <td class="font-weight-bold text-secondary" th:text="${status.count}">1</td>
+                            <td class="font-weight-bold" style="color: #1e293b;" th:text="${job.title}">Title</td>
+                            <td class="text-truncate" style="max-width: 200px;" th:text="${job.description}">Description</td>
+                            <td th:text="${job.location}">location</td>
+                            <td th:text="${#numbers.formatDecimal(job.minSalary, 0, 'COMMA', 0, 'POINT')}">minSalary</td>
+                            <td th:text="${#numbers.formatDecimal(job.maxSalary, 0, 'COMMA', 0, 'POINT')}">maxSalary</td>
+                            <td>
+                                <span class="badge py-1.5 px-2.5 rounded-pill"
+                                      th:classappend="${job.status == 'OPEN' ? 'badge-open' : (job.status == 'CLOSED' ? 'badge-closed' : (job.status == 'DRAFT' ? 'badge-draft' : 'badge-published'))}"
+                                      th:text="${job.status}">status</span>
+                            </td>
+                            <td th:text="${#temporals.format(job.deadline, 'dd/MM/yyyy HH:mm')}">Deadline</td>
+                            <td class="text-end">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a th:href="@{/jobs/update/{id}(id=${job.id})}" class="btn btn-outline-primary btn-sm btn-custom py-1 px-2">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <button class="btn btn-outline-danger btn-sm btn-custom py-1 px-2" data-bs-toggle="modal" th:data-bs-target="'#deleteJobModal' + ${job.id}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(jobs)}">
+                            <td colspan="9" class="text-center text-muted py-4">No jobs found.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modals (Delete Confirmation) -->
+            <div th:each="job : ${jobs}">
+                <div class="modal fade modal-custom" th:id="'deleteJobModal' + ${job.id}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title font-weight-bold text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Job</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-4 text-center">
+                                <i class="bi bi-x-circle text-danger fs-1 mb-3 d-block"></i>
+                                <p class="mb-1 fs-5 font-weight-bold" style="color: #0f172a;">Are you sure?</p>
+                                <p class="text-muted">Do you really want to delete the job <strong th:text="${job.title}">job</strong>? This action cannot be undone.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light btn-custom px-4" data-bs-dismiss="modal">Cancel</button>
+                                <a th:href="@{/jobs/delete/{id}(id=${job.id})}" class="btn btn-danger btn-custom px-4">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Fragment -->
+        <footer th:replace="~{layout/footer :: footer}"></footer>
+    </div>
+</div>
+
+</body>
+</html>

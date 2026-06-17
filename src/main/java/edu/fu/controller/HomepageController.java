@@ -1,13 +1,19 @@
 package edu.fu.controller;
 
+import edu.fu.service.JobService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequiredArgsConstructor
 public class HomepageController {
+    private final JobService jobService;
+
     @GetMapping("/")
-    public String homepage() {
-        return "/homepage/home";
+    public String homepage(Model model) {
+        model.addAttribute("jobs", jobService.findAllJobs());
+        return "homepage/home";
     }
 }

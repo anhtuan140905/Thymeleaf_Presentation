@@ -29,4 +29,28 @@ public class AuthDaoImpl implements AuthDao{
 
         return user;
     }
+
+    @Override
+    public boolean isExisted(String email) {
+        Session session = sessionFactory.openSession();
+        Long count = session.createQuery("SELECT COUNT(u) FROM User u WHERE u.email = :email", Long.class)
+                .setParameter("email", email)
+                .getSingleResult();
+
+        return count > 0;
+    }
+
+
+    @Override
+    public User findByEmail(String email) {
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM User u WHERE u.email = :email", User.class)
+                .setParameter("email", email)
+                .uniqueResult();
+    }
+
+    @Override
+    public void update(User user) {
+        sessionFactory.getCurrentSession().merge(user);
+    }
 }

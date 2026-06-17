@@ -2,7 +2,6 @@ package edu.fu.controller;
 
 import edu.fu.dao.DepartmentDao;
 import edu.fu.dto.JobRequest;
-import edu.fu.entities.Job;
 import edu.fu.service.JobService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -25,22 +24,6 @@ public class JobController {
         return "jobs/job_management";
     }
 
-    @GetMapping("/create")
-    public String createJobForm(Model model) {
-        model.addAttribute("job", new Job());
-        model.addAttribute("departments", departmentDao.findAll());
-        model.addAttribute("mode", "create");
-        return "jobs/form-job";
-    }
-
-    @GetMapping("/update/{id}")
-    public String updateJobForm(@PathVariable("id") Long id, Model model) {
-        model.addAttribute("job", jobService.findById(id));
-        model.addAttribute("departments", departmentDao.findAll());
-        model.addAttribute("mode", "update");
-        return "jobs/form-job";
-    }
-
     @PostMapping("/create")
     public String createJob(@ModelAttribute JobRequest job) {
         jobService.createJob(job);
@@ -48,13 +31,13 @@ public class JobController {
     }
 
     @PostMapping("/update/{id}")
-    public String updateJob(@PathVariable("id") Long id, @ModelAttribute JobRequest job) {
+    public String updateJob(@PathVariable Long id, @ModelAttribute JobRequest job) {
         jobService.updateJob(id, job);
         return "redirect:/jobs/job_management";
     }
 
     @GetMapping("/delete/{id}")
-    public String deleteJob(@PathVariable("id") Long id) {
+    public String deleteJob(@PathVariable Long id) {
         jobService.delete(id);
         return "redirect:/jobs/job_management";
     }

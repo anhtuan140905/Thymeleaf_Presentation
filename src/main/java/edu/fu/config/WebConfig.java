@@ -17,39 +17,38 @@ import org.thymeleaf.templatemode.TemplateMode;
 
 @Configuration
 @EnableWebMvc
-@ComponentScan(basePackages = { "edu.fu.controller" })
+@ComponentScan(basePackages = {"edu.fu"})
 public class WebConfig implements ApplicationContextAware {
     private ApplicationContext applicationContext;
-
     @Bean
     public ViewResolver viewResolver() {
         InternalResourceViewResolver viewResolver = new InternalResourceViewResolver();
-        viewResolver.setPrefix("/WEB-INF/views/");
+        viewResolver.setPrefix("/WEB-INF/templates/");
         viewResolver.setSuffix(".jsp");
         viewResolver.setOrder(2);
         return viewResolver;
     }
 
     @Bean
-    public SpringResourceTemplateResolver templateResolver() {
+    public SpringResourceTemplateResolver templateResolver(){
 
         SpringResourceTemplateResolver templateResolver = new SpringResourceTemplateResolver();
         templateResolver.setApplicationContext(this.applicationContext);
         templateResolver.setPrefix("/WEB-INF/templates/");
         templateResolver.setSuffix(".html");
         templateResolver.setTemplateMode(TemplateMode.HTML);
-        templateResolver.setCharacterEncoding("UTF-8"); // <-- thêm
+        templateResolver.setCharacterEncoding("UTF-8");  // <-- thêm
         templateResolver.setCacheable(true);
         return templateResolver;
     }
 
     @Bean
-    public ThymeleafViewResolver thymeleafViewResolver() {
+    public ThymeleafViewResolver thymeleafViewResolver(){
         ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
         viewResolver.setTemplateEngine(templateEngine());
         viewResolver.setOrder(1);
-        viewResolver.setCharacterEncoding("UTF-8"); // <-- thêm
-        viewResolver.setContentType("text/html; charset=UTF-8"); // <-- thêm
+        viewResolver.setCharacterEncoding("UTF-8");  // <-- thêm
+        viewResolver.setContentType("text/html; charset=UTF-8");  // <-- thêm
         return viewResolver;
     }
 
@@ -59,13 +58,12 @@ public class WebConfig implements ApplicationContextAware {
     }
 
     @Bean
-    public SpringTemplateEngine templateEngine() {
+    public SpringTemplateEngine templateEngine(){
         SpringTemplateEngine templateEngine = new SpringTemplateEngine();
         templateEngine.setTemplateResolver(templateResolver());
         templateEngine.setEnableSpringELCompiler(true);
 
-        // THÊM DÒNG NÀY: Để Thymeleaf hiểu được các thuộc tính như sec:authorize,
-        // sec:authentication
+        // THÊM DÒNG NÀY: Để Thymeleaf hiểu được các thuộc tính như sec:authorize, sec:authentication
         templateEngine.addDialect(new org.thymeleaf.extras.springsecurity6.dialect.SpringSecurityDialect());
 
         return templateEngine;

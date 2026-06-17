@@ -16,10 +16,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user =  this.userService.findByUsernameWithRole(username).orElse(null);
-        if(user == null){
-            throw new UsernameNotFoundException("Không tìm thấy USER");
+        User user = this.userService.findByUsernameWithRole(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy USER"));
+
+        if ("PENDING".equals(user.getStatus())) {
+            throw new org.springframework.security.authentication.DisabledException("Tài khoản chưa xác thực OTP!");
         }
+
         return new CustomUserDetails(user);
     }
 }

@@ -29,7 +29,7 @@ public class HibernateConfig {
         ds.setDriverClassName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
         ds.setUrl("jdbc:sqlserver://localhost:1433;databaseName=ats_db_v1;encrypt=true;trustServerCertificate=true");
         ds.setUsername("sa");
-        ds.setPassword("123");
+        ds.setPassword("1234");
 
         return ds;
     }
